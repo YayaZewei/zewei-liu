@@ -1,0 +1,593 @@
+---
+import "../styles/global.css";
+
+const asset = (path) => {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  return `${base}/${path.replace(/^\//, "")}`;
+};
+
+const photos = [
+  {
+    src: "/photos/with-grandma.jpg",
+    group: "childhood",
+    w: 900,
+    h: 1600,
+    zh: "小时候。奶奶抱着，身后是一张拼音挂图。",
+    en: "As a baby, held by his grandma, in front of a pinyin chart.",
+    altZh: "幼年的 Zewei 被奶奶抱在怀里，身后是拼音挂图",
+    altEn: "Young Zewei held by his grandma in front of a pinyin chart",
+  },
+  {
+    src: "/photos/with-mom.jpg",
+    group: "childhood",
+    w: 900,
+    h: 1600,
+    zh: "小时候和妈妈，坐在一张深色沙发上。",
+    en: "With his mom, on a dark sofa.",
+    altZh: "幼年的 Zewei 和妈妈坐在深色沙发上",
+    altEn: "Young Zewei sitting with his mom on a dark sofa",
+  },
+  {
+    src: "/photos/little-soccer.jpg",
+    group: "childhood",
+    w: 900,
+    h: 1600,
+    zh: "足球小将。那只球差不多有人那么大。",
+    en: "Little soccer player. The ball was almost as big as he was.",
+    altZh: "幼年的 Zewei 抱着一只很大的足球",
+    altEn: "Young Zewei holding a very large soccer ball",
+  },
+  {
+    src: "/photos/seattle-waterfront.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "西雅图海边，给这一天两个赞。",
+    en: "A bright day on the Seattle waterfront.",
+    altZh: "Zewei 在西雅图摩天轮和海边栏杆前竖起大拇指",
+    altEn: "Zewei giving two thumbs up by the Seattle waterfront",
+  },
+  {
+    src: "/photos/seattle-night.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "西雅图傍晚，城里的灯刚亮起来。",
+    en: "Seattle at dusk, as the city lights come on.",
+    altZh: "Zewei 站在高处玻璃幕墙前，身后是西雅图夜景",
+    altEn: "Zewei in front of the Seattle skyline at dusk",
+  },
+  {
+    src: "/photos/bay-bridge.jpg",
+    group: "road",
+    w: 1600,
+    h: 1200,
+    zh: "海湾大桥。傍晚的云是粉色的。",
+    en: "The Bay Bridge, under a pink evening sky.",
+    altZh: "Zewei 站在栏杆前，身后是黄昏中的海湾大桥",
+    altEn: "Zewei in front of the Bay Bridge at sunset",
+  },
+  {
+    src: "/photos/sf-marathon.jpg",
+    group: "road",
+    w: 720,
+    h: 480,
+    zh: "旧金山马拉松，和同路人击个掌。",
+    en: "San Francisco Marathon. A high-five on the course.",
+    altZh: "Zewei 在旧金山马拉松赛道上与另一位跑者击掌",
+    altEn: "Zewei high-fiving another runner at the San Francisco Marathon",
+  },
+  {
+    src: "/photos/watching-nba.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "湾区现场看一场 NBA。",
+    en: "Courtside energy at an NBA game in the Bay Area.",
+    altZh: "Zewei 在球场看台前竖起大拇指，身后是正在进行的 NBA 比赛",
+    altEn: "Zewei at an NBA game in a packed arena",
+  },
+  {
+    src: "/photos/world-cup.jpg",
+    group: "road",
+    w: 1600,
+    h: 1200,
+    zh: "2026 世界杯的看台，双手举过头顶。",
+    en: "In the stands at the 2026 World Cup.",
+    altZh: "Zewei 在 2026 世界杯看台上举起饮料，身后是绿色球场",
+    altEn: "Zewei cheering in the stands at the 2026 World Cup",
+  },
+  {
+    src: "/photos/first-self-driving.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "第一次站到一辆早期自动驾驶小车旁边。",
+    en: "Standing next to an early self-driving car.",
+    altZh: "Zewei 站在一辆白色的早期自动驾驶小车旁",
+    altEn: "Zewei beside an early white self-driving car on display",
+  },
+  {
+    src: "/photos/ruins-with-friend.jpg",
+    group: "road",
+    w: 1600,
+    h: 1200,
+    zh: "和朋友走在一处古城遗址里。",
+    en: "With a friend, inside an ancient-city ruin.",
+    altZh: "Zewei 和一位朋友在室内古城砖墙遗址前自拍",
+    altEn: "Zewei and a friend in front of indoor brick ruins",
+  },
+  {
+    src: "/photos/painting.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "在窗边画画，先铺了一道橙色。",
+    en: "Painting by a window, starting with a stroke of orange.",
+    altZh: "Zewei 坐在木桌前，用橙色颜料在小画布上作画",
+    altEn: "Zewei painting an orange stroke on a small canvas by a window",
+  },
+  {
+    src: "/photos/board-game.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "桌游夜。桌上是一局卡坦岛。",
+    en: "Board game night. A game of Catan on the table.",
+    altZh: "Zewei 和朋友围坐在长桌旁玩卡坦岛",
+    altEn: "Zewei and friends around a table playing Catan",
+  },
+  {
+    src: "/photos/sapphire.jpg",
+    group: "road",
+    w: 1200,
+    h: 1600,
+    zh: "遇见的一只卷毛小狗，趴在白毛毯上。",
+    en: "A curly puppy met along the way, on a white fur rug.",
+    altZh: "一只深色卷毛小狗趴在白色长毛毯上",
+    altEn: "A dark curly puppy lying on a white fur rug",
+  },
+  {
+    src: "/photos/boba-baby.jpg",
+    group: "home",
+    w: 1200,
+    h: 1600,
+    zh: "Boba 很小的时候，戴着黄帽子，在背带里打了个哈欠。",
+    en: "Boba very small, in a yellow cap, yawning in a carrier.",
+    altZh: "Zewei 用背带带着戴黄帽子的 Boba，Boba 正打哈欠",
+    altEn: "Zewei carrying Boba in a yellow cap, mid-yawn",
+  },
+  {
+    src: "/photos/with-boba.jpg",
+    group: "home",
+    w: 1200,
+    h: 1600,
+    zh: "和 Boba 躺在草莓被子上。",
+    en: "Lying down with Boba on a strawberry quilt.",
+    altZh: "Zewei 和幼年的 Boba 躺在草莓图案的被子上",
+    altEn: "Zewei and young Boba lying on strawberry-patterned bedding",
+  },
+  {
+    src: "/photos/boba-birthday.jpg",
+    group: "home",
+    w: 1200,
+    h: 1600,
+    zh: "给 Boba 过三岁生日。小火车蛋糕，还有一顶纸皇冠。",
+    en: "Boba's third birthday. A train cake, and a paper crown.",
+    altZh: "Zewei 和戴纸皇冠的 Boba 一起点生日蛋糕上的蜡烛",
+    altEn: "Zewei and Boba in a paper crown lighting a birthday cake",
+  },
+  {
+    src: "/photos/birthday-33.jpg",
+    group: "home",
+    w: 1600,
+    h: 900,
+    zh: "三十三岁生日。闭上眼，许了个愿。",
+    en: "A 33rd birthday. Eyes closed, making a wish.",
+    altZh: "Zewei 在厨房里对着一支蜡烛合十许愿",
+    altEn: "Zewei in a kitchen with hands together over a single candle",
+  },
+  {
+    src: "/photos/nap-with-lucky.jpg",
+    group: "home",
+    w: 1200,
+    h: 1600,
+    zh: "Lucky 趴在胸口睡着了。",
+    en: "Lucky asleep on his chest.",
+    altZh: "一只浅色卷毛小狗趴在 Zewei 胸口睡觉",
+    altEn: "A small cream curly-haired puppy sleeping on Zewei's chest",
+  },
+];
+
+const groups = [
+  { id: "childhood", zh: "小时候", en: "Childhood" },
+  { id: "road", zh: "在路上", en: "On the road" },
+  { id: "home", zh: "家里", en: "At home" },
+];
+---
+
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Zewei Liu</title>
+    <meta
+      name="description"
+      content="Zewei Liu，住在旧金山湾区。沙市长大，在 Aurora 做自动驾驶卡车，Boba 的爸爸，Lucky 的家人。"
+    />
+    <link rel="icon" type="image/svg+xml" href={asset("/favicon.svg")} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@560;650;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem("zewei-theme");
+          var lang = localStorage.getItem("zewei-lang");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.dataset.theme = theme;
+          }
+          if (lang === "en" || lang === "zh") {
+            document.documentElement.lang = lang;
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#about">
+      <span class="zh">跳到正文</span>
+      <span class="en">Skip to content</span>
+    </a>
+    <header class="site-header">
+      <a class="mark" href="#top">Zewei</a>
+      <nav class="nav" aria-label="sections">
+        <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+        <a href="#creed"><span class="zh">信条</span><span class="en">Creed</span></a>
+        <a href="#memories"><span class="zh">回忆</span><span class="en">Memories</span></a>
+        <a href="#loves"><span class="zh">热爱</span><span class="en">Loves</span></a>
+        <a href="#lucky">Lucky</a>
+      </nav>
+      <div class="toggles">
+        <button type="button" id="lang-toggle" aria-pressed="false">EN</button>
+        <button type="button" id="theme-toggle" aria-pressed="false">
+          <span class="zh">暗色</span>
+          <span class="en">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="hero">
+        <figure class="portrait">
+          <button type="button" class="shot" data-src={asset("/photos/fresh-haircut.jpg")} data-zh="刚理完发，傍晚的街上。" data-en="A fresh haircut, on an evening street.">
+            <img
+              src={asset("/photos/fresh-haircut.jpg")}
+              alt="Zewei Liu，刚理完发，傍晚站在街上"
+              width="768"
+              height="1024"
+              fetchpriority="high"
+            />
+          </button>
+          <figcaption>
+            <span class="zh">刚理完发</span>
+            <span class="en">Fresh haircut</span>
+          </figcaption>
+        </figure>
+        <div class="hero-copy">
+          <p class="kicker">
+            <span class="zh">旧金山湾区</span>
+            <span class="en">San Francisco Bay Area</span>
+          </p>
+          <h1>Zewei Liu</h1>
+          <p class="lede">
+            <span class="zh">每天生活最大的意义，是创造美好回忆。</span>
+            <span class="en">The point of a day is the memory it leaves behind.</span>
+          </p>
+          <p class="sub">
+            <span class="zh">在 <a href="https://aurora.tech">Aurora</a> 做自动驾驶卡车。湖北沙市长大。Boba 的爸爸，Lucky 的家人。</span>
+            <span class="en">Self-driving trucks at <a href="https://aurora.tech">Aurora</a>. Grew up in Shashi, Hubei. Dad to Boba, and Lucky's person.</span>
+          </p>
+          <ul class="chips">
+            <li>1993</li>
+            <li><span class="zh">巨蟹座</span><span class="en">Cancer</span></li>
+            <li>INFP</li>
+            <li><span class="zh">沙市 · 荆州</span><span class="en">Shashi, Jingzhou</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head">
+          <h2><span class="zh">关于我</span><span class="en">About</span></h2>
+        </div>
+        <div class="about">
+          <div>
+            <p>
+              <span class="zh">我 1993 年生于湖北荆州沙市。现在住在旧金山湾区，在 Aurora 做自动驾驶卡车。让货车自己把货送到地方，这件事我愿意慢慢做很久。</span>
+              <span class="en">Born in 1993 in Shashi, Jingzhou, Hubei. I live in the San Francisco Bay Area and work at Aurora on self-driving trucks. I like the long version of that job: freight that can drive itself.</span>
+            </p>
+            <p>
+              <span class="zh">家里有个小男孩，大家都叫他 Boba。2026 年 11 月，一只比熊贵宾（Poochon）小姑娘 Lucky 到了家。</span>
+              <span class="en">There's a little boy at home. Everyone calls him Boba. In November 2026 a Bichon-Poodle girl named Lucky came home.</span>
+            </p>
+            <p>
+              <span class="zh">我相信人形机器人会普及，把扫地、搬东西这些日常体力活接过去。在那之前，跑步、画画、一局桌游、一场 NBA，都还是自己上场比较开心。</span>
+              <span class="en">I think humanoid robots will become ordinary, and take the everyday physical chores. Until then, running, painting, a board game, and an NBA night are still better done in person.</span>
+            </p>
+          </div>
+          <aside class="aside">
+            <h3><span class="zh">眼下在做的事</span><span class="en">What I'm in</span></h3>
+            <p>
+              <span class="zh">用很小的团队，把智能用出复利。身体是最大的资产，所以运动不算可选项。</span>
+              <span class="en">A very small team, and intelligence that compounds. Health is the real asset, so moving isn't optional.</span>
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="creed">
+        <div class="section-head">
+          <h2><span class="zh">信条</span><span class="en">Creed</span></h2>
+          <p><span class="zh">写给自己的几句</span><span class="en">A few lines I keep</span></p>
+        </div>
+        <div class="creed">
+          <blockquote>
+            <p>这个十年最重要的事情就是能用极小的团队使用智能创造复利</p>
+            <footer><span class="zh">这个十年</span><span class="en">This decade</span></footer>
+          </blockquote>
+          <blockquote>
+            <p>每天生活最大的意义就是创造美好回忆</p>
+            <footer><span class="zh">关于一天</span><span class="en">About a day</span></footer>
+          </blockquote>
+          <blockquote>
+            <p>任何时候都不要让脾气主导自己</p>
+            <footer><span class="zh">关于脾气</span><span class="en">About temper</span></footer>
+          </blockquote>
+          <blockquote>
+            <p>人生最重要的是找到自己最擅长的游戏并一直玩下去</p>
+            <footer>Victor Wembanyama</footer>
+          </blockquote>
+          <blockquote>
+            <p>身体健康是最大的资产；运动让生活更健康、心态更积极</p>
+            <footer><span class="zh">关于身体</span><span class="en">About the body</span></footer>
+          </blockquote>
+          <blockquote>
+            <p>
+              <span class="zh">人形机器人会普及，把日常生活里的体力活接过去。</span>
+              <span class="en">Humanoid robots will become common, and take on everyday physical chores.</span>
+            </p>
+            <footer><span class="zh">关于机器人</span><span class="en">About robots</span></footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="memories">
+        <div class="section-head">
+          <h2><span class="zh">美好回忆</span><span class="en">Memories</span></h2>
+          <p><span class="zh">点开可以看大图</span><span class="en">Open any photo</span></p>
+        </div>
+        {
+          groups.map((group) => (
+            <div>
+              <h3 class="group-label">
+                <span class="zh">{group.zh}</span>
+                <span class="en">{group.en}</span>
+              </h3>
+              <div class="album">
+                {photos
+                  .filter((photo) => photo.group === group.id)
+                  .map((photo) => (
+                    <figure>
+                      <button
+                        type="button"
+                        class="shot"
+                        data-src={asset(photo.src)}
+                        data-zh={photo.zh}
+                        data-en={photo.en}
+                      >
+                        <img
+                          src={asset(photo.src)}
+                          alt={photo.altZh}
+                          loading="lazy"
+                          decoding="async"
+                          width={photo.w}
+                          height={photo.h}
+                        />
+                      </button>
+                      <figcaption>
+                        <span class="zh">{photo.zh}</span>
+                        <span class="en">{photo.en}</span>
+                      </figcaption>
+                    </figure>
+                  ))}
+              </div>
+            </div>
+          ))
+        }
+      </section>
+
+      <section id="loves">
+        <div class="section-head">
+          <h2><span class="zh">热爱</span><span class="en">Loves</span></h2>
+        </div>
+        <div class="loves">
+          <article class="love">
+            <h3><span class="zh">智能</span><span class="en">AI</span></h3>
+            <p>
+              <span class="zh">小团队，长复利。让机器把重复的判断做完。</span>
+              <span class="en">Small teams, long compounding. Let machines finish the repetitive judgment.</span>
+            </p>
+          </article>
+          <article class="love">
+            <h3>NBA</h3>
+            <p>
+              <span class="zh">Victor Wembanyama 的球迷。也爱去现场。</span>
+              <span class="en">A Victor Wembanyama fan. Happier when the game is live.</span>
+            </p>
+          </article>
+          <article class="love">
+            <h3>PS5</h3>
+            <p>GTA 6，NBA 2K。</p>
+          </article>
+          <article class="love">
+            <h3><span class="zh">跑步</span><span class="en">Running</span></h3>
+            <p>
+              <span class="zh">身体是最大的资产。马拉松是其中一种玩法。</span>
+              <span class="en">Health is the asset. A marathon is one way to spend it.</span>
+            </p>
+          </article>
+          <article class="love">
+            <h3><span class="zh">桌游</span><span class="en">Board games</span></h3>
+            <p>
+              <span class="zh">一晚上，一桌人，把规则玩明白。</span>
+              <span class="en">One table, one night, until the rules make sense.</span>
+            </p>
+          </article>
+          <article class="love">
+            <h3><span class="zh">画画</span><span class="en">Painting</span></h3>
+            <p>
+              <span class="zh">慢慢铺颜色。不赶。</span>
+              <span class="en">Color, laid down slowly.</span>
+            </p>
+          </article>
+          <article class="love">
+            <h3><span class="zh">旅行</span><span class="en">Travel</span></h3>
+            <p>
+              <span class="zh">西雅图的灯，海湾大桥的云，都算数。</span>
+              <span class="en">Seattle lights and Bay Bridge clouds both count.</span>
+            </p>
+          </article>
+          <article class="love">
+            <h3><span class="zh">机器人</span><span class="en">Robots</span></h3>
+            <p>
+              <span class="zh">卡车先自己上路。人形机器人以后去干家里的体力活。</span>
+              <span class="en">Trucks first. Humanoids later, for the chores.</span>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="lucky">
+        <div class="section-head">
+          <h2>Lucky</h2>
+          <p>
+            <span class="zh">比熊贵宾 · 2026 年 11 月到家</span>
+            <span class="en">Poochon · came home November 2026</span>
+          </p>
+        </div>
+        <div class="lucky">
+          <video controls preload="metadata" poster={asset("/photos/lucky-home-poster.jpg")} playsinline>
+            <source src={asset("/photos/lucky-home.mp4")} type="video/mp4" />
+          </video>
+          <div>
+            <h2>
+              <span class="zh">接 Lucky 回家</span>
+              <span class="en">Bringing Lucky home</span>
+            </h2>
+            <p>
+              <span class="zh">Lucky 是一只比熊贵宾小姑娘。她喜欢趴在人身上睡觉，好像那里就是她的位置。</span>
+              <span class="en">Lucky is a Bichon-Poodle girl. She sleeps on people, as if that were the whole point of a person.</span>
+            </p>
+            <p>
+              <span class="zh">接她回家那天，她还站在一只纸箱里，垫着一块蓝色的垫子。</span>
+              <span class="en">The day she came home, she was standing in a cardboard box on a blue pad.</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap site-footer">
+      <p>Zewei Liu · <span class="zh">湾区</span><span class="en">Bay Area</span></p>
+      <p class="social">
+        <span>X</span>
+        <span>GitHub</span>
+        <span>Instagram</span>
+      </p>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox">
+      <figure class="lightbox-card">
+        <img id="lightbox-img" alt="" />
+        <figcaption>
+          <span id="lightbox-cap"></span>
+          <button type="button" class="lightbox-close" id="lightbox-close">
+            <span class="zh">关闭</span>
+            <span class="en">Close</span>
+          </button>
+        </figcaption>
+      </figure>
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+      const langBtn = document.querySelector<HTMLButtonElement>("#lang-toggle");
+      const themeBtn = document.querySelector<HTMLButtonElement>("#theme-toggle");
+      const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
+      const lightboxImg = document.querySelector<HTMLImageElement>("#lightbox-img");
+      const lightboxCap = document.querySelector<HTMLElement>("#lightbox-cap");
+      const closeBtn = document.querySelector<HTMLButtonElement>("#lightbox-close");
+
+      function syncLang() {
+        const en = root.lang === "en";
+        if (langBtn) {
+          langBtn.textContent = en ? "中文" : "EN";
+          langBtn.setAttribute("aria-pressed", en ? "true" : "false");
+        }
+      }
+
+      function syncTheme() {
+        const dark =
+          root.dataset.theme === "dark" ||
+          (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (themeBtn) themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+      }
+
+      langBtn?.addEventListener("click", () => {
+        root.lang = root.lang === "en" ? "zh" : "en";
+        localStorage.setItem("zewei-lang", root.lang);
+        syncLang();
+      });
+
+      themeBtn?.addEventListener("click", () => {
+        const current =
+          root.dataset.theme ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        const next = current === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        localStorage.setItem("zewei-theme", next);
+        syncTheme();
+      });
+
+      function openPhoto(src: string, zh: string, en: string) {
+        if (!dialog || !lightboxImg || !lightboxCap) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = root.lang === "en" ? en : zh;
+        lightboxCap.textContent = root.lang === "en" ? en : zh;
+        dialog.showModal();
+      }
+
+      document.querySelectorAll<HTMLButtonElement>(".shot").forEach((button) => {
+        button.addEventListener("click", () => {
+          openPhoto(button.dataset.src || "", button.dataset.zh || "", button.dataset.en || "");
+        });
+      });
+
+      closeBtn?.addEventListener("click", () => dialog?.close());
+      dialog?.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog?.addEventListener("close", () => {
+        if (lightboxImg) lightboxImg.src = "";
+      });
+
+      syncLang();
+      syncTheme();
+    </script>
+  </body>
+</html>
