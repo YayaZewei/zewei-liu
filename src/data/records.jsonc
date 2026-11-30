@@ -1,0 +1,196 @@
+/*
+  Personal records. Edit this file only.
+
+  sports.public / body.public
+    true shows the section. false hides it. Body data defaults to visible.
+    Missing "public" is treated as true.
+
+  Sports event
+    id            stable id, unique
+    group.zh/en   section heading. Consecutive events with the same group stay together.
+    zh / en       card title
+    better        "lower" for times (a smaller time wins). "higher" for loads or scores.
+    photo         optional site path, such as "/photos/sf-marathon.jpg". No result is implied.
+    best          the result to display. Leave every field "" until you know it.
+    history       older results, each { date, value, place, notes, photo }.
+                  date is YYYY-MM-DD when you have one. The page picks the best
+                  from history only when best.value is still empty.
+
+  Body metric
+    id, zh, en, unit
+    value / date  current reading. "" renders as 待更新 / TBD.
+    history       [{ date, value }]. Two or more numeric values draw a small trend line.
+
+  Example history item, still empty on purpose:
+    { "date": "", "value": "", "place": "", "notes": "", "photo": "" }
+
+  Do not fill guessed times, dates, places, or measurements.
+*/
+{
+  "sports": {
+    "public": true,
+    "events": [
+      {
+        "id": "run-5k",
+        "group": { "zh": "跑步", "en": "Running" },
+        "zh": "5K 跑步",
+        "en": "5K run",
+        "better": "lower",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "run-10k",
+        "group": { "zh": "跑步", "en": "Running" },
+        "zh": "10K",
+        "en": "10K",
+        "better": "lower",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "half-marathon",
+        "group": { "zh": "跑步", "en": "Running" },
+        "zh": "半程马拉松",
+        "en": "Half marathon",
+        "better": "lower",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "marathon",
+        "group": { "zh": "跑步", "en": "Running" },
+        "zh": "马拉松",
+        "en": "Marathon",
+        "better": "lower",
+        // Course photo only. It is not a finish time or a date.
+        "photo": "/photos/sf-marathon.jpg",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "swim-1500",
+        "group": { "zh": "游泳", "en": "Swimming" },
+        "zh": "游泳 1500m",
+        "en": "1500m swim",
+        "better": "lower",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "swim-1k",
+        "group": { "zh": "游泳", "en": "Swimming" },
+        "zh": "游泳 1km",
+        "en": "1km swim",
+        "better": "lower",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "basketball",
+        "group": { "zh": "球类", "en": "Ball games" },
+        "zh": "篮球",
+        "en": "Basketball",
+        "better": "higher",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "soccer",
+        "group": { "zh": "球类", "en": "Ball games" },
+        "zh": "足球",
+        "en": "Soccer",
+        "better": "higher",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "bench",
+        "group": { "zh": "健身", "en": "Strength" },
+        "zh": "卧推",
+        "en": "Bench press",
+        "better": "higher",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "squat",
+        "group": { "zh": "健身", "en": "Strength" },
+        "zh": "深蹲",
+        "en": "Squat",
+        "better": "higher",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      },
+      {
+        "id": "deadlift",
+        "group": { "zh": "健身", "en": "Strength" },
+        "zh": "硬拉",
+        "en": "Deadlift",
+        "better": "higher",
+        "photo": "",
+        "best": { "value": "", "date": "", "place": "", "notes": "", "photo": "" },
+        "history": []
+      }
+    ]
+  },
+  "body": {
+    "public": true,
+    "metrics": [
+      {
+        "id": "height",
+        "zh": "身高",
+        "en": "Height",
+        "unit": "cm",
+        "value": "",
+        "date": "",
+        "history": []
+      },
+      {
+        "id": "weight",
+        "zh": "体重",
+        "en": "Weight",
+        "unit": "kg",
+        "value": "",
+        "date": "",
+        "history": []
+      },
+      {
+        "id": "body-fat",
+        "zh": "体脂率",
+        "en": "Body fat",
+        "unit": "%",
+        "value": "",
+        "date": "",
+        "history": []
+      },
+      {
+        "id": "resting-hr",
+        "zh": "静息心率",
+        "en": "Resting heart rate",
+        "unit": "bpm",
+        "value": "",
+        "date": "",
+        "history": []
+      },
+      {
+        "id": "vo2max",
+        "zh": "VO2max",
+        "en": "VO2max",
+        "unit": "ml/kg/min",
+        "value": "",
+        "date": "",
+        "history": []
+      }
+    ]
+  }
+}

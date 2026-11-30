@@ -1,0 +1,18 @@
+---
+interface Props {
+  text?: string;
+}
+
+const { text = "" } = Astro.props;
+---
+
+{
+  text ? (
+    <span>{text}</span>
+  ) : (
+    <span class="tbd">
+      <span class="zh">待更新</span>
+      <span class="en">TBD</span>
+    </span>
+  )
+}

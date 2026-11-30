@@ -1,0 +1,232 @@
+---
+import raw from "../data/records.jsonc?raw";
+import Blank from "../components/Blank.astro";
+import Base from "../layouts/Base.astro";
+import { eventGroups, parseRecords, shownResult, sparklinePoints, trendValues } from "../lib/records";
+
+const records = parseRecords(raw);
+const groups = eventGroups(records.sports.events);
+const base = import.meta.env.BASE_URL;
+const home = base.endsWith("/") ? base : `${base}/`;
+const asset = (path: string) => `${home}${path.replace(/^\//, "")}`;
+
+const photoCaption = {
+  "/photos/sf-marathon.jpg": {
+    zh: "旧金山马拉松，和同路人击个掌。",
+    en: "San Francisco Marathon. A high-five on the course.",
+  },
+};
+---
+
+<Base
+  title="个人记录 · Zewei Liu"
+  description="Zewei Liu 的运动成绩和身体数据。没记下的项目显示为待更新。"
+  current="records"
+  skipHref="#records"
+>
+  <main id="records" class="wrap records">
+    <header class="records-intro">
+      <p class="kicker">
+        <span class="zh">个人记录</span>
+        <span class="en">Personal Records</span>
+      </p>
+      <h1>
+        <span class="zh">个人记录</span>
+        <span class="en">Personal Records</span>
+      </h1>
+      <p class="sub">
+        <span class="zh">运动成绩和身体数据。还没记下的，保持空白。</span>
+        <span class="en">Race results and body data. Anything not written down yet stays blank.</span>
+      </p>
+    </header>
+
+    {
+      records.sports.public && (
+        <section id="sports" aria-labelledby="sports-title">
+          <div class="section-head">
+            <h2 id="sports-title">
+              <span class="zh">运动成绩</span>
+              <span class="en">Sports PRs</span>
+            </h2>
+            <p>
+              <span class="zh">最好成绩、日期、地点</span>
+              <span class="en">Best result, date, place</span>
+            </p>
+          </div>
+          {groups.map((group) => (
+            <div>
+              <h3 class="group-label">
+                <span class="zh">{group.zh}</span>
+                <span class="en">{group.en}</span>
+              </h3>
+              <div class="record-grid">
+                {group.events.map((event) => {
+                  const shown = shownResult(event);
+                  const caption = photoCaption[shown.fields.photo as keyof typeof photoCaption];
+                  return (
+                    <article class="record-card">
+                      <h3>
+                        <span class="zh">{event.zh}</span>
+                        <span class="en">{event.en}</span>
+                      </h3>
+                      <dl class="record-dl">
+                        <dt>
+                          {shown.source === "latest" ? (
+                            <>
+                              <span class="zh">最近一次</span>
+                              <span class="en">Latest</span>
+                            </>
+                          ) : (
+                            <>
+                              <span class="zh">最好成绩</span>
+                              <span class="en">Best</span>
+                            </>
+                          )}
+                        </dt>
+                        <dd class="record-value">
+                          <Blank text={shown.fields.value} />
+                        </dd>
+                        <dt>
+                          <span class="zh">日期</span>
+                          <span class="en">Date</span>
+                        </dt>
+                        <dd>
+                          <Blank text={shown.fields.date} />
+                        </dd>
+                        <dt>
+                          <span class="zh">地点</span>
+                          <span class="en">Place</span>
+                        </dt>
+                        <dd>
+                          <Blank text={shown.fields.place} />
+                        </dd>
+                        <dt>
+                          <span class="zh">备注</span>
+                          <span class="en">Notes</span>
+                        </dt>
+                        <dd>
+                          <Blank text={shown.fields.notes} />
+                        </dd>
+                      </dl>
+                      {shown.fields.photo && (
+                        <a class="record-photo" href={asset(shown.fields.photo)}>
+                          <img
+                            src={asset(shown.fields.photo)}
+                            alt={caption?.zh ?? event.zh}
+                            width="720"
+                            height="480"
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          {caption && (
+                            <span class="record-photo-cap">
+                              <span class="zh">{caption.zh}</span>
+                              <span class="en">{caption.en}</span>
+                            </span>
+                          )}
+                        </a>
+                      )}
+                      {event.history.length > 0 && (
+                        <ol class="history">
+                          {[...event.history]
+                            .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+                            .map((item) => (
+                              <li>
+                                <span>
+                                  <Blank text={item.date} />
+                                </span>
+                                <span>
+                                  <Blank text={item.value} />
+                                </span>
+                              </li>
+                            ))}
+                        </ol>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      records.body.public && (
+        <section id="body" aria-labelledby="body-title">
+          <div class="section-head">
+            <h2 id="body-title">
+              <span class="zh">身体数据</span>
+              <span class="en">Body data</span>
+            </h2>
+            <p>
+              <span class="zh">当前值。有两次以上的数字才会画趋势。</span>
+              <span class="en">Current values. A trend appears after two or more numbers.</span>
+            </p>
+          </div>
+          <div class="metrics-wrap">
+            <table class="metrics">
+              <caption class="sr-only">
+                <span class="zh">身体数据</span>
+                <span class="en">Body data</span>
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span class="zh">项目</span>
+                    <span class="en">Metric</span>
+                  </th>
+                  <th scope="col">
+                    <span class="zh">数值</span>
+                    <span class="en">Value</span>
+                  </th>
+                  <th scope="col">
+                    <span class="zh">日期</span>
+                    <span class="en">Date</span>
+                  </th>
+                  <th scope="col">
+                    <span class="zh">趋势</span>
+                    <span class="en">Trend</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {records.body.metrics.map((metric) => {
+                  const trend = trendValues(metric);
+                  return (
+                    <tr>
+                      <th scope="row">
+                        <span class="zh">{metric.zh}</span>
+                        <span class="en">{metric.en}</span>
+                        {metric.unit && <span class="unit">{metric.unit}</span>}
+                      </th>
+                      <td>
+                        <Blank text={metric.value} />
+                      </td>
+                      <td>
+                        <Blank text={metric.date} />
+                      </td>
+                      <td>
+                        {trend ? (
+                          <svg class="spark" viewBox="0 0 120 36" width="120" height="36" role="img">
+                            <title>
+                              {metric.en} trend
+                            </title>
+                            <polyline points={sparklinePoints(trend)} />
+                          </svg>
+                        ) : (
+                          <Blank text="" />
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )
+    }
+  </main>
+</Base>

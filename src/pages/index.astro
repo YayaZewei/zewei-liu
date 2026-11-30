@@ -1,5 +1,5 @@
 ---
-import "../styles/global.css";
+import Base from "../layouts/Base.astro";
 
 const asset = (path) => {
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -206,61 +206,11 @@ const groups = [
 ];
 ---
 
-<html lang="zh">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Zewei Liu</title>
-    <meta
-      name="description"
-      content="Zewei Liu，住在旧金山湾区。沙市长大，在 Aurora 做自动驾驶卡车，Boba 的爸爸，Lucky 的家人。"
-    />
-    <link rel="icon" type="image/svg+xml" href={asset("/favicon.svg")} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@560;650;700&display=swap"
-      rel="stylesheet"
-    />
-    <script is:inline>
-      (function () {
-        try {
-          var theme = localStorage.getItem("zewei-theme");
-          var lang = localStorage.getItem("zewei-lang");
-          if (theme === "light" || theme === "dark") {
-            document.documentElement.dataset.theme = theme;
-          }
-          if (lang === "en" || lang === "zh") {
-            document.documentElement.lang = lang;
-          }
-        } catch (e) {}
-      })();
-    </script>
-  </head>
-  <body>
-    <a class="skip" href="#about">
-      <span class="zh">跳到正文</span>
-      <span class="en">Skip to content</span>
-    </a>
-    <header class="site-header">
-      <a class="mark" href="#top">Zewei</a>
-      <nav class="nav" aria-label="sections">
-        <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
-        <a href="#creed"><span class="zh">信条</span><span class="en">Creed</span></a>
-        <a href="#memories"><span class="zh">回忆</span><span class="en">Memories</span></a>
-        <a href="#loves"><span class="zh">热爱</span><span class="en">Loves</span></a>
-        <a href="#lucky">Lucky</a>
-      </nav>
-      <div class="toggles">
-        <button type="button" id="lang-toggle" aria-pressed="false">EN</button>
-        <button type="button" id="theme-toggle" aria-pressed="false">
-          <span class="zh">暗色</span>
-          <span class="en">Dark</span>
-        </button>
-      </div>
-    </header>
-
+<Base
+  title="Zewei Liu"
+  description="Zewei Liu，住在旧金山湾区。沙市长大，在 Aurora 做自动驾驶卡车，Boba 的爸爸，Lucky 的家人。"
+  current="home"
+>
     <main id="top" class="wrap">
       <section class="hero">
         <figure class="portrait">
@@ -502,15 +452,6 @@ const groups = [
       </section>
     </main>
 
-    <footer class="wrap site-footer">
-      <p>Zewei Liu · <span class="zh">湾区</span><span class="en">Bay Area</span></p>
-      <p class="social">
-        <span>X</span>
-        <span>GitHub</span>
-        <span>Instagram</span>
-      </p>
-    </footer>
-
     <dialog class="lightbox" id="lightbox">
       <figure class="lightbox-card">
         <img id="lightbox-img" alt="" />
@@ -526,43 +467,10 @@ const groups = [
 
     <script>
       const root = document.documentElement;
-      const langBtn = document.querySelector<HTMLButtonElement>("#lang-toggle");
-      const themeBtn = document.querySelector<HTMLButtonElement>("#theme-toggle");
       const dialog = document.querySelector<HTMLDialogElement>("#lightbox");
       const lightboxImg = document.querySelector<HTMLImageElement>("#lightbox-img");
       const lightboxCap = document.querySelector<HTMLElement>("#lightbox-cap");
       const closeBtn = document.querySelector<HTMLButtonElement>("#lightbox-close");
-
-      function syncLang() {
-        const en = root.lang === "en";
-        if (langBtn) {
-          langBtn.textContent = en ? "中文" : "EN";
-          langBtn.setAttribute("aria-pressed", en ? "true" : "false");
-        }
-      }
-
-      function syncTheme() {
-        const dark =
-          root.dataset.theme === "dark" ||
-          (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        if (themeBtn) themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
-      }
-
-      langBtn?.addEventListener("click", () => {
-        root.lang = root.lang === "en" ? "zh" : "en";
-        localStorage.setItem("zewei-lang", root.lang);
-        syncLang();
-      });
-
-      themeBtn?.addEventListener("click", () => {
-        const current =
-          root.dataset.theme ||
-          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        localStorage.setItem("zewei-theme", next);
-        syncTheme();
-      });
 
       function openPhoto(src: string, zh: string, en: string) {
         if (!dialog || !lightboxImg || !lightboxCap) return;
@@ -586,8 +494,5 @@ const groups = [
         if (lightboxImg) lightboxImg.src = "";
       });
 
-      syncLang();
-      syncTheme();
     </script>
-  </body>
-</html>
+</Base>
